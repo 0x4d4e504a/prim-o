@@ -2,6 +2,7 @@ import multer from 'multer';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
+import type { RequestHandler } from "express";
 
 // Upload storage root. __dirname is src/lib (ts-node) or dist/lib (build); either way
 // ../../uploads resolves to backend/uploads.
@@ -28,7 +29,7 @@ const storage = multer.diskStorage({
 
 // Offer photo upload middleware: single file in field "image", 2 MB max, jpeg/png/webp only -
 // all enforced server-side, the client decides nothing.
-export const offerImageUpload = multer({
+export const offerImageUpload: RequestHandler = multer({
   storage,
   limits: { fileSize: 2 * 1024 * 1024 }, // 2 MB
   fileFilter: (_req, file, cb) => {
